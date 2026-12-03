@@ -1,0 +1,72 @@
+.welcome-header h1 { font-size: inherit; line-height: 1.28; }
+.welcome-header .header-inner { gap: .5rem 1rem; }
+.welcome-header-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; min-width: 0; }
+.welcome-header .generation-note { flex: none; }
+.welcome-header .languages { margin-left: auto; }
+.welcome-hero { background: linear-gradient(135deg, var(--paper) 25%, var(--soft)); }
+.welcome-hero .hero { display: block; min-height: 0; padding-block: clamp(1.8rem, 4vw, 3.3rem); }
+.welcome-hero .hero-copy > p { max-width: 48rem; }
+:lang(zh-CN) .chapters { line-break: strict; }
+.welcome-section { padding-block: clamp(1.9rem, 4vw, 3.2rem); scroll-margin-top: 1rem; }
+.welcome-section + .welcome-section { border-top: 1px solid var(--line); }
+.welcome-section:first-child { padding-top: 0; }
+.welcome-section:last-child { padding-bottom: 0; }
+.welcome-section h2 { font-size: clamp(1.8rem, 3.3vw, 2.65rem); letter-spacing: -.035em; line-height: 1.25; }
+.welcome-section h3 { font-size: 1.18rem; line-height: 1.4; }
+.welcome-section h4 { font-size: 1.02rem; line-height: 1.45; }
+.welcome-section p { color: var(--muted); }
+.welcome-intro { margin-top: .65rem; }
+.welcome-subsection { margin-top: 1.35rem; scroll-margin-top: 1rem; }
+.contact-email { color: var(--green); font-weight: 700; overflow-wrap: anywhere; text-underline-offset: .2em; }
+.recruitment-links { margin-bottom: 0; }
+.welcome-section .detail-grid { gap: .9rem; margin-bottom: 0; }
+.welcome-section .detail-grid > div { padding: 1rem 1.15rem; }
+.welcome-section .detail-grid p { margin-top: .45rem; }
+.resource-summary { margin-top: .75rem; }
+.resource-summary li + li { margin-top: .7rem; }
+.resource-summary li p { margin-top: .32rem; }
+.resource-summary a, .achievement-list a { color: var(--green); text-underline-offset: .18em; }
+.results-block { margin-top: .65rem; }
+.result-group { display: grid; grid-template-columns: minmax(7rem, .7fr) minmax(0, 2.5fr); gap: .5rem 1.4rem; align-items: start; border-top: 1px solid var(--line); padding: .9rem 0; }
+.result-group h4 { padding-top: .18rem; color: var(--green); }
+.achievement-list { list-style: none; padding: 0; margin: 0; }
+.achievement-list > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: .16rem; padding: .55rem 0; }
+.achievement-list > li:first-child { padding-top: 0; }
+.achievement-list > li:last-child { padding-bottom: 0; }
+.achievement-list strong { font-weight: 650; }
+.achievement-list > li + li { border-top: 1px solid var(--line); }
+.achievement-list .result-detail { font-size: .86rem; color: var(--muted); }
+.patent-summary { background: var(--soft); border-radius: 8px; padding: .6rem .8rem; margin-bottom: .55rem; }
+.patent-summary strong { color: var(--green); }
+.welcome-section .source-link { margin-top: .9rem; }
+.source-link a { color: var(--green); text-underline-offset: .18em; }
+.learning-list { list-style: none; padding: 0; margin: 1.45rem 0 0; display: grid; gap: .8rem; }
+.learning-list > li { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); gap: 1rem; border: 1px solid var(--line); border-radius: 12px; padding: 1rem clamp(.95rem, 2.3vw, 1.55rem); }
+.learning-list .week { color: var(--green); font-size: .92rem; font-weight: 750; padding-top: .12rem; }
+.learning-list h4 { margin-bottom: .38rem; }
+.learning-list p + p { margin-top: .46rem; }
+.learning-list .link-set { margin: .7rem 0 0; }
+.learning-list .link-set a { background: var(--paper); }
+.learning-list .link-set a:hover { background: var(--soft); }
+.guide-panel { border-radius: 14px; padding: clamp(1.2rem, 3vw, 2.15rem); background: var(--dark); color: var(--white); }
+.guide-panel h2 { font-size: clamp(.86rem, 4.15vw, 1.43rem); }
+.guide-panel p { color: #d8e9dd; margin-top: .68rem; }
+.guide-panel .hero-actions { margin-top: 1rem; }
+.guide-panel .secondary { background: transparent; border-color: #9cb4a7; color: var(--white); }
+.guide-panel .secondary:hover { background: #29463d; }
+.guide-panel :focus-visible { outline-color: var(--accent); }
+@media (max-width: 720px) {
+  .welcome-header .header-inner { flex-wrap: wrap; padding-block: .65rem; }
+  .welcome-header .languages { margin-left: 0; }
+  .result-group { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+}
+@media (max-width: 500px) {
+  .welcome-header .header-inner { gap: .35rem .85rem; justify-content: flex-start; }
+  .learning-list > li { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+}
+@media print {
+  .welcome-section { padding-block: 1.5rem; }
+  .learning-list > li { break-inside: avoid; }
+  .guide-panel { background: white; border: 1px solid var(--line); color: var(--ink); }
+  .guide-panel p { color: var(--muted); }
+}
