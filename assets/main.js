@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const isChinese = document.documentElement.lang === 'zh-CN';
   const publications = [...document.querySelectorAll('.publication')];
   const controls = document.querySelector('.publication-controls');
   const filters = [...document.querySelectorAll('[data-filter]')];
@@ -22,11 +23,14 @@
     const visible = filtering || expanded ? filtered : filtered.slice(0, limit);
     const visibleSet = new Set(visible);
     publications.forEach(p => { p.hidden = !visibleSet.has(p); });
-    count.textContent = `Showing ${visible.length} of ${filtered.length} publication${filtered.length === 1 ? '' : 's'}`;
+    count.textContent = isChinese ? `显示 ${visible.length} / ${filtered.length} 篇论文` : `Showing ${visible.length} of ${filtered.length} publication${filtered.length === 1 ? '' : 's'}`;
     empty.hidden = filtered.length !== 0;
     toggle.hidden = filtering || filtered.length <= limit;
     toggle.setAttribute('aria-expanded', String(expanded));
-    toggle.innerHTML = expanded ? 'Show fewer publications <span aria-hidden="true">↑</span>' : `View all ${publications.length} publications <span aria-hidden="true">↓</span>`;
+    const label = isChinese
+      ? (expanded ? '收起论文列表' : `查看全部 ${publications.length} 篇论文`)
+      : (expanded ? 'Show fewer publications' : `View all ${publications.length} publications`);
+    toggle.innerHTML = `${label} <span aria-hidden="true">${expanded ? '↑' : '↓'}</span>`;
   }
   controls.hidden = false;
   count.hidden = false;
@@ -68,4 +72,18 @@
     if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); }
   }, {passive:true});
   updateNavigation();
+
+  const languageLink = document.querySelector('[data-language-switch]');
+  if (languageLink) {
+    function syncLanguageLink() {
+      const target = document.getElementById(location.hash.slice(1));
+      const section = target?.closest('#main > section');
+      // Keep shared anchors and map internal list entries to their section.
+      languageLink.hash = target?.matches('#main, #main > section, #books, #students')
+        ? target.id
+        : (section?.id ?? '');
+    }
+    window.addEventListener('hashchange', syncLanguageLink);
+    syncLanguageLink();
+  }
 })();
